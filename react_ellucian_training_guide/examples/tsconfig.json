@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "jsx": "react-jsx",
+    "lib": ["DOM", "ES2020"],
+    "module": "ESNext",
+    "moduleResolution": "Node",
+    "noEmit": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "target": "ES2020"
+  },
+  "include": [
+    "typescript-foundations/**/*.ts",
+    "react-basics/**/*.tsx",
+    "hooks-lab/**/*.ts",
+    "component-design/**/*.tsx",
+    "state-data-flow/**/*.ts",
+    "routing-navigation/**/*.ts",
+    "api-integration/**/*.ts"
+  ]
+}

@@ -1,0 +1,11 @@
+flowchart TD
+    Request[Request received] --> Problem[Define problem]
+    Problem --> Stakeholders[Identify stakeholders]
+    Stakeholders --> Data[Assess data and APIs]
+    Data --> Risk[Record assumptions and risks]
+    Risk --> Scope[Prioritize scope]
+    Scope --> Criteria[Write acceptance criteria]
+    Criteria --> Decision{Ready to build?}
+    Decision -->|Yes| Plan[Plan implementation]
+    Decision -->|No| Clarify[Clarify request]
+    Clarify --> Problem

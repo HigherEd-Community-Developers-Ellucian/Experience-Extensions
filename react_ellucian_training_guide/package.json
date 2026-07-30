@@ -1,0 +1,63 @@
+{
+    "name": "react-ellucian-training-guide",
+    "version": "1.0.0",
+    "description": "Ellucian Experience card and page training manual for React developers",
+    "author": "Lyle Henderson",
+    "main": "index.js",
+    "license": "GPL-3.0-or-later",
+    "scripts": {
+        "lint": "npx eslint --ext .jsx,.js src",
+        "build-dev": "webpack --progress --mode development --env verbose",
+        "build-prod": "webpack --progress --mode production --env verbose",
+        "docs:validate": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/validate-docs.ps1",
+        "docs:build": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-manual.ps1",
+        "content:sync": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/sync-manual-page-content.ps1",
+        "examples:validate": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/validate-code-samples.ps1",
+        "watch-and-upload": "npm run watch-and-upload:test",
+        "start": "webpack serve --mode development --env verbose --env liveReload",
+        "deploy:dev:test": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy-with-target.ps1 -Target test -Command \"webpack --progress --mode development --env verbose --env upload\"",
+        "deploy:dev:prod": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy-with-target.ps1 -Target prod -Command \"webpack --progress --mode development --env verbose --env upload\"",
+        "deploy:prod:test": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy-with-target.ps1 -Target test -Command \"webpack --progress --mode production --env verbose --env upload\"",
+        "deploy:prod:prod": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy-with-target.ps1 -Target prod -Command \"webpack --progress --mode production --env verbose --env upload\"",
+        "watch-and-upload:test": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy-with-target.ps1 -Target test -Command \"webpack --hot --watch --mode development --env verbose --env upload --env forceUpload\"",
+        "watch-and-upload:prod": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy-with-target.ps1 -Target prod -Command \"webpack --hot --watch --mode development --env verbose --env upload --env forceUpload\""
+    },
+    "dependencies": {
+        "@ellucian/ds-icons": "https://cdn.elluciancloud.com/assets/EDS2/8.2.2/umd/path_design_system_icons.tgz",
+        "@ellucian/experience-extension-utils": "https://cdn.elluciancloud.com/assets/SDK/utils/1.0.0/ellucian-experience-extension-utils-1.0.0.tgz",
+        "@ellucian/react-design-system": "https://cdn.elluciancloud.com/assets/EDS2/8.2.2/umd/path_design_system.tgz",
+        "react": "19.0.3",
+        "react-dom": "19.0.3",
+        "react-intl": "7.1.11",
+        "react-router-dom": "5.2.0",
+        "react-syntax-highlighter": "16.1.1"
+    },
+    "devDependencies": {
+        "@babel/plugin-transform-runtime": "7.12.1",
+        "@babel/preset-env": "7.12.1",
+        "@babel/preset-react": "7.12.1",
+        "@ellucian/experience-extension": "https://cdn.elluciancloud.com/assets/SDK/8.0.1/ellucian-experience-extension-8.0.1.tgz",
+        "@eslint/js": "9.33.0",
+        "babel-plugin-rewire": "1.2.0",
+        "cross-env": "7.0.2",
+        "dotenv": "8.2.0",
+        "eslint": "9.33.0",
+        "eslint-plugin-import": "2.32.0",
+        "eslint-plugin-jsx-a11y": "6.10.2",
+        "eslint-plugin-react": "7.37.5",
+        "eslint-plugin-react-hooks": "5.2.0",
+        "typescript": "5.9.3",
+        "webpack": "5.99.9",
+        "webpack-cli": "4.10.0",
+        "webpack-dev-server": "4.15.2"
+    },
+    "overrides": {
+        "@ellucian/react-design-system": {
+            "@tanstack/react-virtual": "3.11.3"
+        }
+    },
+    "engines": {
+        "node": ">=20.18.1"
+    },
+    "packageManager": "npm@10.8.2"
+}
