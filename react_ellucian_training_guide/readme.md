@@ -59,10 +59,3 @@ npm run build-dev
 
 `npm run lint` and `npm run build-dev` require dependencies to be installed first. This checkout includes `package-lock.json`, but does not include `node_modules`.
 
-## Institution-Specific Inputs Still Needed
-
-- Approved Experience test and production tenants.
-- Extension upload token request and rotation process.
-- Local authentication and authorization expectations.
-- Approved institutional APIs and support contacts.
-- Deployment approval, rollback, and post-deployment validation process.
