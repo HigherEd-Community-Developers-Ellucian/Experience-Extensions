@@ -1,0 +1,12 @@
+flowchart LR
+    User[User action] --> Component[React component]
+    Component --> Hook[Custom hook]
+    Hook --> Service[API service]
+    Service --> Api[Institutional or Ellucian API]
+    Api --> Service
+    Service --> Hook
+    Hook --> State{Result state}
+    State --> Loading[Loading]
+    State --> Empty[Empty]
+    State --> Success[Success]
+    State --> Error[Error]
